@@ -48,7 +48,7 @@ $('transcribe').onclick=async()=>{
   env.allowLocalModels=false;env.useBrowserCache=true;
   if(!asr)asr=await pipeline('automatic-speech-recognition','onnx-community/whisper-tiny',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p.status==='progress'&&p.progress)$('modelStatus').textContent='تحميل النموذج '+Math.round(p.progress)+'%'}});
   $('modelStatus').textContent='استخراج المسار الصوتي...';
-  const audioFF=await loadFFmpeg();const inputExt=(file.name.match(/\\.[^.]+$/)||['.mp4'])[0];
+  const audioFF=await loadFFmpeg();const inputExt=(file.name.match(/\.[^.]+$/)||['.mp4'])[0];
   await audioFF.writeFile('audio-source'+inputExt,new Uint8Array(await file.arrayBuffer()));
   await audioFF.exec(['-i','audio-source'+inputExt,'-vn','-ac','1','-ar','16000','-f','wav','speech.wav']);
   const wav=await audioFF.readFile('speech.wav');const ctx=new AudioContext();
